@@ -378,7 +378,7 @@ namespace MinifyEverything
             {
                 CodeInstruction instruction = instructionList[i];
                 yield return instruction;
-                if (instruction.Calls(implicitConverter) && instructionList[i + 1].opcode == OpCodes.Ldc_I4_1)
+                if (i + 1 < instructionList.Count && instruction.Calls(implicitConverter) && instructionList[i + 1].opcode == OpCodes.Ldc_I4_1)
                     instructionList[i                                                                                   + 1].opcode = OpCodes.Ldc_I4_2;
             }
         }
