@@ -194,10 +194,16 @@ namespace MinifyEverything
                 return false;
 	        }
 
+	        if (__instance.InnerThing == null)
+	        {
+		        return true;
+	        }
+
 	        try
 	        {
-		        _ = __instance.InnerThing.Graphic;
-		        return true;
+		        cache = __instance.InnerThing.Graphic;
+		        __result = cache;
+		        return false;
 	        }
 	        catch (Exception)
 	        {
